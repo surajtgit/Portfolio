@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Suraj Thorat — Full-Stack Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,25 +15,28 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            display: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
         },
       },
     };
   </script>
   <style>
-    /* Subtle Studio Grid Background */
-    .studio-grid {
-      background-size: 48px 48px;
+    /* Tactile Paper Grain & Subtle Grid */
+    .paper-canvas {
       background-image:
-        linear-gradient(to right, rgba(161, 161, 170, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(161, 161, 170, 0.06) 1px, transparent 1px);
+        radial-gradient(rgba(20, 54, 43, 0.045) 1px, transparent 0),
+        linear-gradient(to right, rgba(20, 54, 43, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 54, 43, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 64px 64px, 64px 64px;
     }
-    .dark .studio-grid {
+    .dark .paper-canvas {
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        radial-gradient(rgba(232, 168, 124, 0.035) 1px, transparent 0),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 24px 24px, 64px 64px, 64px 64px;
     }
 
     /* Interactive Card Spotlight Glow */
@@ -48,7 +51,7 @@
       border-radius: inherit;
       background: radial-gradient(
         520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(45, 212, 191, 0.09),
+        rgba(217, 119, 54, 0.08),
         transparent 45%
       );
       opacity: 0;
@@ -56,26 +59,33 @@
       pointer-events: none;
       z-index: 1;
     }
+    .dark .spotlight-card::before {
+      background: radial-gradient(
+        520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(232, 168, 124, 0.09),
+        transparent 45%
+      );
+    }
     .spotlight-card:hover::before {
       opacity: 1;
     }
   </style>
 </head>
-<body class="bg-[#F6F6F3] text-[#141417] dark:bg-[#070709] dark:text-[#F4F4F6] font-sans antialiased transition-colors duration-300 selection:bg-[#0D9488] selection:text-white dark:selection:bg-[#2DD4BF] dark:selection:text-[#070709] overflow-x-hidden">
+<body class="bg-[#F2EFE9] text-[#1A1C1B] dark:bg-[#091712] dark:text-[#F2EFE9] font-sans antialiased transition-colors duration-300 selection:bg-[#14362B] selection:text-[#F2EFE9] dark:selection:bg-[#E8A87C] dark:selection:text-[#091712] overflow-x-hidden">
 
-  <!-- Ambient Studio Backdrop -->
-  <div class="fixed inset-0 -z-10 pointer-events-none studio-grid">
-    <div class="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-teal-400/15 dark:bg-teal-500/10 blur-[130px]"></div>
-    <div class="absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-cyan-400/15 dark:bg-cyan-500/10 blur-[130px]"></div>
-    <div class="absolute bottom-0 left-1/3 w-[500px] h-[400px] rounded-full bg-indigo-400/10 dark:bg-indigo-500/10 blur-[140px]"></div>
+  <!-- Realistic Layered Paper & Ambient Backdrop -->
+  <div class="fixed inset-0 -z-10 pointer-events-none paper-canvas">
+    <div class="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-[#14362B]/[0.05] dark:bg-[#183D30]/35 blur-[140px]"></div>
+    <div class="absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-[#D97736]/[0.06] dark:bg-[#D97736]/[0.08] blur-[140px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-[500px] h-[400px] rounded-full bg-[#E6DFD3]/40 dark:bg-[#0F2920]/50 blur-[140px]"></div>
   </div>
 
   <!-- Floating Glassmorphic Dock Navigation -->
   <header class="sticky top-4 z-50 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto h-14 sm:h-16 px-4 sm:px-6 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-[#0D0D11]/80 backdrop-blur-xl shadow-lg shadow-black/[0.03] dark:shadow-black/40 flex items-center justify-between">
+    <div class="max-w-5xl mx-auto h-14 sm:h-16 px-4 sm:px-6 rounded-2xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9]/90 dark:bg-[#10261E]/90 backdrop-blur-xl shadow-lg shadow-[#14362B]/[0.05] dark:shadow-black/40 flex items-center justify-between">
       <!-- Minimalist Geometric Wireframe Emblem -->
-      <a href="#about" aria-label="Scroll to top" class="flex items-center justify-center p-2 rounded-xl text-zinc-700 dark:text-zinc-300 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80 transition-all group">
-        <svg class="w-6 h-6 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(45,212,191,0.5)] transition-all duration-300" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+      <a href="#about" aria-label="Scroll to top" class="flex items-center justify-center p-2 rounded-xl text-[#14362B] dark:text-[#F2EFE9] hover:text-[#D97736] dark:hover:text-[#E8A87C] hover:bg-[#EFECE4] dark:hover:bg-[#17352B] transition-all group">
+        <svg class="w-6 h-6 group-hover:scale-110 transition-all duration-300" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
           <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
           <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
           <line x1="12" y1="22.08" x2="12" y2="12"></line>
@@ -83,16 +93,16 @@
       </a>
 
       <!-- Segmented Pill Nav Links -->
-      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-zinc-100/80 dark:bg-zinc-900/90 border border-zinc-200/60 dark:border-zinc-800/80 text-xs font-medium">
-        <a href="#about" data-nav="about" class="nav-link px-3.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-all">About</a>
-        <a href="#projects" data-nav="projects" class="nav-link px-3.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-all">Projects</a>
-        <a href="#skills" data-nav="skills" class="nav-link px-3.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-all">Skills</a>
-        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-all">Contact</a>
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-[#EAE6DC] dark:bg-[#091712] border border-[#DFDBD2] dark:border-[#224438] text-xs font-medium">
+        <a href="#about" data-nav="about" class="nav-link px-3.5 py-1.5 rounded-lg text-[#5C615E] dark:text-[#98AFA6] hover:text-[#1A1C1B] dark:hover:text-white transition-all">About</a>
+        <a href="#projects" data-nav="projects" class="nav-link px-3.5 py-1.5 rounded-lg text-[#5C615E] dark:text-[#98AFA6] hover:text-[#1A1C1B] dark:hover:text-white transition-all">Projects</a>
+        <a href="#skills" data-nav="skills" class="nav-link px-3.5 py-1.5 rounded-lg text-[#5C615E] dark:text-[#98AFA6] hover:text-[#1A1C1B] dark:hover:text-white transition-all">Skills</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-1.5 rounded-lg text-[#5C615E] dark:text-[#98AFA6] hover:text-[#1A1C1B] dark:hover:text-white transition-all">Contact</a>
       </nav>
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2.5">
-        <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode" class="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">
+        <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode" class="p-2 rounded-xl border border-[#DFDBD2] dark:border-[#224438] bg-[#F2EFE9] dark:bg-[#17352B] text-[#14362B] dark:text-[#F2EFE9] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">
           <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5"></circle>
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
@@ -102,8 +112,8 @@
           </svg>
         </button>
 
-        <!-- Direct Resume PDF Download Link (Place r.pdf in the same folder as index.html) -->
-        <a href="r.pdf" download="Suraj_Thorat_Resume.pdf" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#0D9488] to-teal-600 dark:from-[#2DD4BF] dark:to-cyan-300 text-white dark:text-[#070709] hover:opacity-95 shadow-sm transition-all">
+        <!-- Direct Resume PDF Download Link -->
+        <a href="Suraj_Thorat_Resume (2).pdf" download="Suraj_Thorat_Resume.pdf" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#D97736] hover:bg-[#C26527] text-white shadow-sm transition-all">
           <span>Resume</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -113,7 +123,7 @@
         </a>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="md:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
+        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="md:hidden p-2 rounded-xl border border-[#DFDBD2] dark:border-[#224438] bg-[#F2EFE9] dark:bg-[#17352B]">
           <svg id="menu-open-icon" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -128,11 +138,11 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#0D0D11]/95 backdrop-blur-xl px-5 py-4 space-y-1.5 shadow-xl">
-      <a href="#about" data-nav="about" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900">About</a>
-      <a href="#projects" data-nav="projects" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900">Projects</a>
-      <a href="#skills" data-nav="skills" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900">Skills</a>
-      <a href="#contact" data-nav="contact" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900">Contact</a>
+    <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9]/95 dark:bg-[#10261E]/95 backdrop-blur-xl px-5 py-4 space-y-1.5 shadow-xl">
+      <a href="#about" data-nav="about" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-[#EFECE4] dark:hover:bg-[#17352B]">About</a>
+      <a href="#projects" data-nav="projects" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-[#EFECE4] dark:hover:bg-[#17352B]">Projects</a>
+      <a href="#skills" data-nav="skills" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-[#EFECE4] dark:hover:bg-[#17352B]">Skills</a>
+      <a href="#contact" data-nav="contact" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-sm font-medium hover:bg-[#EFECE4] dark:hover:bg-[#17352B]">Contact</a>
     </div>
   </header>
 
@@ -143,14 +153,14 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-block">
 
-        <!-- Left Bento Card: Circular Profile Photo -->
-        <div class="lg:col-span-4 spotlight-card rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 p-8 sm:p-10 flex flex-col items-center justify-center text-center shadow-sm">
+        <!-- Left Bento Card: Circular Profile Photo (Warm Paper Card in Day Mode, Deep Forest in Night Mode) -->
+        <div class="lg:col-span-4 spotlight-card rounded-3xl border border-[#DFDBD2] dark:border-[#285445] bg-[#FCFBF9] dark:bg-gradient-to-b dark:from-[#163A2E] dark:to-[#0E241C] text-[#1A1C1B] dark:text-[#F2EFE9] p-8 sm:p-10 flex flex-col items-center justify-center text-center shadow-sm dark:shadow-black/30">
           <div class="relative group">
-            <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-[#0D9488] via-cyan-400 to-indigo-500 opacity-30 group-hover:opacity-60 blur-md transition-opacity duration-500"></div>
-            <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-2 border-white dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-xl">
+            <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-[#D97736] via-[#E8A87C] to-[#14362B] dark:to-[#286350] opacity-25 dark:opacity-35 group-hover:opacity-55 dark:group-hover:opacity-65 blur-md transition-opacity duration-500"></div>
+            <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-2 border-[#D97736]/60 dark:border-[#E8A87C]/60 bg-[#EFECE4] dark:bg-[#1C4739] shadow-xl">
               <img
-                src="https://placehold.co/400x400/121215/2DD4BF?text=ST"
-                onerror="this.onerror=null;this.src='https://placehold.co/400x400/121215/2DD4BF?text=Suraj+Thorat';"
+                src="photo.jpeg"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/14362B/E8A87C?text=Suraj+Thorat';"
                 alt="Suraj Thorat Profile Photo"
                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
@@ -158,11 +168,11 @@
           </div>
 
           <div class="mt-7">
-            <p class="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">Pune, India &bull; Developer</p>
-            <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-teal-50/90 dark:bg-teal-950/70 border border-teal-200/70 dark:border-teal-800/70 text-[#0D9488] dark:text-[#2DD4BF]">
+            <p class="mt-1 text-xs font-medium text-[#5C615E] dark:text-[#A3B8B0]">Pune, India &bull; Developer</p>
+            <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-medium bg-[#F2EFE9] dark:bg-[#091712]/70 border border-[#DFDBD2] dark:border-[#E8A87C]/35 text-[#14362B] dark:text-[#E8A87C]">
               <span class="relative flex h-1.5 w-1.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-teal-500"></span>
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D97736] dark:bg-[#E8A87C] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#D97736]"></span>
               </span>
               <span>Open to Opportunities</span>
             </div>
@@ -170,24 +180,24 @@
         </div>
 
         <!-- Right Bento Card: About Me + Intro + Education -->
-        <div class="lg:col-span-8 spotlight-card rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 p-8 sm:p-10 flex flex-col justify-between shadow-sm">
+        <div class="lg:col-span-8 spotlight-card rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] p-8 sm:p-10 flex flex-col justify-between shadow-sm dark:shadow-black/20">
           <div>
             <div class="flex items-center justify-between gap-4 mb-5">
-              <span class="font-mono text-xs uppercase tracking-widest text-[#0D9488] dark:text-[#2DD4BF]">01 // About Me</span>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">Full-Stack Developer</span>
+              <span class="text-xs font-semibold uppercase tracking-widest text-[#D97736] dark:text-[#E8A87C]">01 // About Me</span>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#EFECE4] dark:bg-[#17352B] text-[#5C615E] dark:text-[#98AFA6] border border-[#E4E0D6] dark:border-[#224438]">Full-Stack Developer</span>
             </div>
 
-            <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">
+            <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-[#1A1C1B] dark:text-[#F2EFE9]">
               About Me
             </h2>
 
-            <p class="mt-4 text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
-              I'm <strong class="font-semibold text-zinc-900 dark:text-white">Suraj Thorat</strong>, a Computer Science developer focused on building lightweight web applications, encrypted media vaults, and normalized database architectures. I enjoy turning practical problems into clean, maintainable software with readable backend logic and intuitive user interfaces.
+            <p class="mt-4 text-base sm:text-lg text-[#5C615E] dark:text-[#B4C6BF] leading-relaxed">
+              I'm <strong class="font-semibold text-[#1A1C1B] dark:text-white">Suraj Thorat</strong>, a Computer Science developer focused on building lightweight web applications, encrypted media vaults, and normalized database architectures. I enjoy turning practical problems into clean, maintainable software with readable backend logic and intuitive user interfaces.
             </p>
 
             <!-- Action Links inside About Section -->
             <div class="mt-7 flex flex-wrap items-center gap-3">
-              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:scale-[1.02] transition-all shadow-sm">
+              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#D97736] hover:bg-[#C26527] text-white transition-all shadow-sm">
                 <span>View Projects</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -195,14 +205,14 @@
                 </svg>
               </a>
 
-              <a href="https://www.linkedin.com/in/suraj-thorat-6759a83b4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-all">
-                <svg class="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" fill="currentColor" viewBox="0 0 24 24">
+              <a href="https://www.linkedin.com/in/suraj-thorat-6759a83b4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[#DFDBD2] dark:border-[#224438] bg-[#F2EFE9] dark:bg-[#17352B] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-all">
+                <svg class="w-4 h-4 text-[#14362B] dark:text-[#E8A87C]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
                 </svg>
                 <span>LinkedIn</span>
               </a>
 
-              <a href="https://github.com/surajtgit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-all">
+              <a href="https://github.com/surajtgit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-[#DFDBD2] dark:border-[#224438] bg-[#F2EFE9] dark:bg-[#17352B] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-all">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
                 </svg>
@@ -212,30 +222,30 @@
           </div>
 
           <!-- Education Grid inside Right Card -->
-          <div class="mt-9 pt-7 border-t border-zinc-200/80 dark:border-zinc-800/80">
-            <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-5">Education</h3>
+          <div class="mt-9 pt-7 border-t border-[#E4E0D6] dark:border-[#224438]">
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-[#5C615E] dark:text-[#98AFA6] mb-5">Education</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <!-- Fergusson College (Pursuing) -->
-              <div class="p-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 hover:border-[#0D9488]/60 dark:hover:border-[#2DD4BF]/50 transition-colors">
+              <div class="p-5 rounded-2xl border border-[#E4E0D6] dark:border-[#224438] bg-[#F2EFE9]/80 dark:bg-[#0C1D17] hover:border-[#D97736]/60 dark:hover:border-[#E8A87C]/50 transition-colors">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-display text-lg font-bold">Fergusson College</span>
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-teal-50 dark:bg-teal-950/80 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/70">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]"></span>
+                  <span class="font-display text-2xl font-normal">Fergusson College</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#14362B] dark:bg-[#17352B] text-[#E8A87C] border border-transparent dark:border-[#285445]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E8A87C]"></span>
                     Pursuing
                   </span>
                 </div>
-                <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">M.Sc. Computer Applications &bull; 2026–2028</p>
+                <p class="mt-2 text-xs text-[#5C615E] dark:text-[#98AFA6]">M.Sc. Computer Applications &bull; 2026–2028</p>
               </div>
 
               <!-- Modern College (Completed) -->
-              <div class="p-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 hover:border-[#0D9488]/60 dark:hover:border-[#2DD4BF]/50 transition-colors">
+              <div class="p-5 rounded-2xl border border-[#E4E0D6] dark:border-[#224438] bg-[#F2EFE9]/80 dark:bg-[#0C1D17] hover:border-[#D97736]/60 dark:hover:border-[#E8A87C]/50 transition-colors">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-display text-lg font-bold">Modern College, Pune</span>
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                  <span class="font-display text-2xl font-normal">Modern College, Pune</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#E6E1D6] dark:bg-[#17352B] text-[#1A1C1B] dark:text-[#B4C6BF]">
                     Completed
                   </span>
                 </div>
-                <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">B.Sc. Computer Science &bull; CGPA 7.72</p>
+                <p class="mt-2 text-xs text-[#5C615E] dark:text-[#98AFA6]">B.Sc. Computer Science &bull; CGPA 7.72</p>
               </div>
             </div>
           </div>
@@ -245,13 +255,13 @@
     </section>
 
     <!-- 2. Featured Projects Bento Showcase (#projects) -->
-    <section id="projects" class="scroll-mt-24 py-24 sm:py-32 border-t border-zinc-200/70 dark:border-zinc-800/70">
+    <section id="projects" class="scroll-mt-24 py-24 sm:py-32 border-t border-[#DFDBD2] dark:border-[#1D3B30]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 reveal-block">
         <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-[#0D9488] dark:text-[#2DD4BF]">02 // Selected Builds</span>
-          <h2 class="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight">Featured Projects</h2>
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#D97736] dark:text-[#E8A87C]">02 // Selected Builds</span>
+          <h2 class="mt-2 font-display text-4xl sm:text-6xl font-normal tracking-tight">Featured Projects</h2>
         </div>
-        <p class="text-sm text-zinc-500 dark:text-zinc-400 max-w-sm">
+        <p class="text-sm text-[#5C615E] dark:text-[#98AFA6] max-w-sm">
           Full-stack web platforms, encrypted storage vaults, and algorithmic applications.
         </p>
       </div>
@@ -259,147 +269,149 @@
       <!-- Asymmetric 12-Column Bento Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
 
-        <!-- Project 1: goProvide (Wide 7-Col Featured Card) -->
-        <article class="lg:col-span-7 spotlight-card group flex flex-col justify-between p-8 sm:p-9 rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 hover:border-[#0D9488]/60 dark:hover:border-[#2DD4BF]/50 transition-all shadow-sm reveal-block">
+        <!-- Project 1: GoPrivate (Wide 7-Col Featured Card) -->
+        <article class="lg:col-span-7 spotlight-card group flex flex-col justify-between p-8 sm:p-9 rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] hover:border-[#D97736]/60 dark:hover:border-[#E8A87C]/50 transition-all shadow-sm dark:shadow-black/20 reveal-block">
           <div>
             <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">01 / SECURITY &amp; CLOUD</span>
+              <span class="text-xs font-medium text-[#5C615E] dark:text-[#98AFA6]">01 / SECURITY &amp; CLOUD</span>
               <div class="flex items-center gap-2">
-                <a href="https://github.com/surajtgit/GoPrivate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">
+                <a href="https://github.com/surajtgit/GoPrivate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#DFDBD2] dark:border-[#224438] bg-[#F2EFE9]/60 dark:bg-[#0C1D17] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">
                   <span>GitHub</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"></path></svg>
                 </a>
-                <a href="#projects" data-demo="GoPrivate (Private Photo & Video Sharing)" class="demo-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-900 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] transition-colors">
+                <a href="https://go-private-210uu6ps7-surajtgit.vercel.app/" data-demo="GoPrivate (Private Photo & Video Sharing)" class="demo-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#EFECE4] dark:bg-[#17352B] hover:text-[#D97736] dark:hover:text-[#E8A87C] transition-colors">
                   <span>Demo</span>
                 </a>
               </div>
             </div>
 
-            <h3 class="mt-6 font-display text-2xl sm:text-3xl font-bold group-hover:text-[#0D9488] dark:group-hover:text-[#2DD4BF] transition-colors">
+            <h3 class="mt-6 font-display text-3xl sm:text-4xl font-normal group-hover:text-[#14362B] dark:group-hover:text-[#E8A87C] transition-colors">
               GoPrivate
             </h3>
-            <p class="mt-1 font-mono text-xs text-[#0D9488] dark:text-[#2DD4BF]">Private Photo &amp; Video Sharing Platform</p>
+            <p class="mt-1 text-xs font-semibold text-[#D97736] dark:text-[#E8A87C]">Private Photo &amp; Video Sharing Platform</p>
 
-            <p class="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p class="mt-4 text-sm sm:text-base text-[#5C615E] dark:text-[#B4C6BF] leading-relaxed">
               Encrypted photo and video vault enabling isolated private folders protected by custom access keys, Supabase storage integration, and Fernet/AES symmetric cryptography.
             </p>
           </div>
 
-          <div class="mt-8 pt-5 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap gap-2 font-mono">
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Python</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Flask</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">HTML5</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">CSS3</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">JavaScript</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Supabase</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">PostgreSQL</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Cryptography (Fernet/AES)</span>
+          <div class="mt-8 pt-5 border-t border-[#E4E0D6] dark:border-[#224438] flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Python</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Flask</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Supabase</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Cryptography (Fernet/AES)</span>
           </div>
         </article>
 
         <!-- Project 2: LibRent (5-Col Card) -->
-        <article class="lg:col-span-5 spotlight-card group flex flex-col justify-between p-8 sm:p-9 rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 hover:border-[#0D9488]/60 dark:hover:border-[#2DD4BF]/50 transition-all shadow-sm reveal-block">
+        <article class="lg:col-span-5 spotlight-card group flex flex-col justify-between p-8 sm:p-9 rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] hover:border-[#D97736]/60 dark:hover:border-[#E8A87C]/50 transition-all shadow-sm dark:shadow-black/20 reveal-block">
           <div>
             <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">02 / FULL-STACK DATABASE</span>
+              <span class="text-xs font-medium text-[#5C615E] dark:text-[#98AFA6]">02 / FULL-STACK DATABASE</span>
               <div class="flex items-center gap-2">
-                <a href="https://github.com/surajtgit/Librent" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">
+                <a href="https://github.com/surajtgit/Librent" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#DFDBD2] dark:border-[#224438] bg-[#F2EFE9]/60 dark:bg-[#0C1D17] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">
                   <span>GitHub</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"></path></svg>
                 </a>
-                <a href="#projects" data-demo="LibRent (Digital Library Rental System)" class="demo-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-900 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] transition-colors">
+                <a href="#projects" data-demo="LibRent (Digital Library Rental System)" class="demo-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#EFECE4] dark:bg-[#17352B] hover:text-[#D97736] dark:hover:text-[#E8A87C] transition-colors">
                   <span>Demo</span>
                 </a>
               </div>
             </div>
 
-            <h3 class="mt-6 font-display text-2xl sm:text-3xl font-bold group-hover:text-[#0D9488] dark:group-hover:text-[#2DD4BF] transition-colors">
+            <h3 class="mt-6 font-display text-3xl sm:text-4xl font-normal group-hover:text-[#14362B] dark:group-hover:text-[#E8A87C] transition-colors">
               LibRent
             </h3>
-            <p class="mt-1 font-mono text-xs text-[#0D9488] dark:text-[#2DD4BF]">Library Renting System</p>
+            <p class="mt-1 text-xs font-semibold text-[#D97736] dark:text-[#E8A87C]">Library Renting System</p>
 
-            <p class="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p class="mt-4 text-sm sm:text-base text-[#5C615E] dark:text-[#B4C6BF] leading-relaxed">
               Full-stack academic library platform built on a 7-table normalized MySQL schema using prepared PDO statements with dedicated Student and Admin portals for seamless circulation.
             </p>
           </div>
 
-          <div class="mt-8 pt-5 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap gap-2 font-mono">
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">PHP</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">HTML5</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">CSS3</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">JavaScript</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">MySQL</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">PDO</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Apache</span>
+          <div class="mt-8 pt-5 border-t border-[#E4E0D6] dark:border-[#224438] flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">PHP</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">MySQL</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">PDO</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Apache</span>
           </div>
         </article>
 
         <!-- Project 3: numguess (5-Col Card) -->
-        <article class="lg:col-span-5 spotlight-card group flex flex-col justify-between p-8 sm:p-9 rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 hover:border-[#0D9488]/60 dark:hover:border-[#2DD4BF]/50 transition-all shadow-sm reveal-block">
+        <article class="lg:col-span-5 spotlight-card group flex flex-col justify-between p-8 sm:p-9 rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] hover:border-[#D97736]/60 dark:hover:border-[#E8A87C]/50 transition-all shadow-sm dark:shadow-black/20 reveal-block">
           <div>
             <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">03 / ALGORITHMIC</span>
+              <span class="text-xs font-medium text-[#5C615E] dark:text-[#98AFA6]">03 / ALGORITHMIC</span>
               <div class="flex items-center gap-2">
-                <a href="https://github.com/surajtgit/NumGuess" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">
+                <a href="https://github.com/surajtgit/NumGuess" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#DFDBD2] dark:border-[#224438] bg-[#F2EFE9]/60 dark:bg-[#0C1D17] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">
                   <span>GitHub</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"></path></svg>
                 </a>
-                <a href="#projects" data-demo="numguess (Interactive Game Engine)" class="demo-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-900 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] transition-colors">
+                <a href="#projects" data-demo="numguess (Interactive Game Engine)" class="demo-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#EFECE4] dark:bg-[#17352B] hover:text-[#D97736] dark:hover:text-[#E8A87C] transition-colors">
                   <span>Demo</span>
                 </a>
               </div>
             </div>
 
-            <h3 class="mt-6 font-display text-2xl sm:text-3xl font-bold group-hover:text-[#0D9488] dark:group-hover:text-[#2DD4BF] transition-colors">
+            <h3 class="mt-6 font-display text-3xl sm:text-4xl font-normal group-hover:text-[#14362B] dark:group-hover:text-[#E8A87C] transition-colors">
               numguess
             </h3>
-            <p class="mt-1 font-mono text-xs text-[#0D9488] dark:text-[#2DD4BF]">Interactive Game Engine</p>
+            <p class="mt-1 text-xs font-semibold text-[#D97736] dark:text-[#E8A87C]">Interactive Game Engine</p>
 
-            <p class="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p class="mt-4 text-sm sm:text-base text-[#5C615E] dark:text-[#B4C6BF] leading-relaxed">
               Dual-mode interactive guessing game supporting custom numeric bounds, player mode, and an algorithmic binary-search solver with smooth state transitions.
             </p>
           </div>
 
-          <div class="mt-8 pt-5 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap gap-2 font-mono">
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Python</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Flask</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">JavaScript</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">CSS</span>
+          <div class="mt-8 pt-5 border-t border-[#E4E0D6] dark:border-[#224438] flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Python</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Flask</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">CSS</span>
           </div>
         </article>
 
-        <!-- Project 4: Digital Consultant (Wide 7-Col Featured Card) -->
-        <article class="lg:col-span-7 spotlight-card group flex flex-col justify-between p-8 sm:p-9 rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 hover:border-[#0D9488]/60 dark:hover:border-[#2DD4BF]/50 transition-all shadow-sm reveal-block">
+        <!-- Project 4: Short-It (Wide 7-Col Featured Card) -->
+        <article class="lg:col-span-7 spotlight-card group flex flex-col justify-between p-8 sm:p-9 rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] hover:border-[#D97736]/60 dark:hover:border-[#E8A87C]/50 transition-all shadow-sm dark:shadow-black/20 reveal-block">
           <div>
             <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">04 / SPPU RESEARCH PARK</span>
+              <span class="text-xs font-medium text-[#5C615E] dark:text-[#98AFA6]">04 / WEB UTILITY &amp; ANALYTICS</span>
               <div class="flex items-center gap-2">
-                <a href="https://github.com/surajtgit/food-processing-sheet-work" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">
+                <a href="https://github.com/surajtgit/short-it" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#DFDBD2] dark:border-[#224438] bg-[#F2EFE9]/60 dark:bg-[#0C1D17] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">
                   <span>GitHub</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"></path></svg>
                 </a>
-                <a href="#projects" data-demo="Digital Consultant (Business Setup Planner)" class="demo-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-900 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] transition-colors">
+                <a href="#projects" data-demo="Short-It (URL Shortener Web Application)" class="demo-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#EFECE4] dark:bg-[#17352B] hover:text-[#D97736] dark:hover:text-[#E8A87C] transition-colors">
                   <span>Demo</span>
                 </a>
               </div>
             </div>
 
-            <h3 class="mt-6 font-display text-2xl sm:text-3xl font-bold group-hover:text-[#0D9488] dark:group-hover:text-[#2DD4BF] transition-colors">
-              Digital Consultant
+            <h3 class="mt-6 font-display text-3xl sm:text-4xl font-normal group-hover:text-[#14362B] dark:group-hover:text-[#E8A87C] transition-colors">
+              Short-It
             </h3>
-            <p class="mt-1 font-mono text-xs text-[#0D9488] dark:text-[#2DD4BF]">Business Cost &amp; Feasibility Planner</p>
+            <p class="mt-1 text-xs font-semibold text-[#D97736] dark:text-[#E8A87C]">URL Shortener Web Application</p>
 
-            <p class="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Web-based application developed at SPPU Research Park Foundation to plan and analyze profitable business setups by estimating raw material, processing, packaging, and operational costs.
+            <p class="mt-4 text-sm sm:text-base text-[#5C615E] dark:text-[#B4C6BF] leading-relaxed">
+              Developed a full-stack web application that converts long URLs into unique 6-character short links with fast redirects and click analytics. Includes URL validation, collision-free code generation, a recent links archive, one-click clipboard copying, and real-time click counters.
             </p>
           </div>
 
-          <div class="mt-8 pt-5 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap gap-2 font-mono">
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">HTML</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">CSS</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Node.js</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">Express.js</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs bg-teal-50/90 dark:bg-teal-950/60 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-200/70 dark:border-teal-800/60">MongoDB</span>
+          <div class="mt-8 pt-5 border-t border-[#E4E0D6] dark:border-[#224438] flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Python</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">Flask</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">SQLite</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] text-[#14362B] dark:text-[#D8E6E0] border border-[#E4E0D6] dark:border-[#224438]">REST API</span>
           </div>
         </article>
 
@@ -407,81 +419,81 @@
     </section>
 
     <!-- 3. Technical Skills Matrix (#skills) -->
-    <section id="skills" class="scroll-mt-24 py-24 sm:py-32 border-t border-zinc-200/70 dark:border-zinc-800/70">
+    <section id="skills" class="scroll-mt-24 py-24 sm:py-32 border-t border-[#DFDBD2] dark:border-[#1D3B30]">
       <div class="mb-14 reveal-block">
-        <span class="font-mono text-xs uppercase tracking-widest text-[#0D9488] dark:text-[#2DD4BF]">03 // Capabilities</span>
-        <h2 class="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight">Technical Skills</h2>
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#D97736] dark:text-[#E8A87C]">03 // Capabilities</span>
+        <h2 class="mt-2 font-display text-4xl sm:text-6xl font-normal tracking-tight">Technical Skills</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 reveal-block">
 
         <!-- Category 1: Languages -->
-        <div class="spotlight-card p-8 rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 shadow-sm">
+        <div class="spotlight-card p-8 rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] shadow-sm dark:shadow-black/20">
           <div class="flex items-center gap-3 mb-6">
-            <span class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200/70 dark:border-teal-800/70 text-[#0D9488] dark:text-[#2DD4BF] flex items-center justify-center font-mono text-xs font-bold">
+            <span class="w-9 h-9 rounded-xl bg-[#14362B] dark:bg-[#17352B] border border-[#14362B] dark:border-[#285445] text-[#E8A87C] flex items-center justify-center text-xs font-bold">
               &lt;/&gt;
             </span>
-            <h3 class="font-display text-xl font-bold">Languages</h3>
+            <h3 class="font-display text-2xl sm:text-3xl font-normal">Languages</h3>
           </div>
-          <div class="flex flex-wrap gap-2.5 font-mono">
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">Python</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">Java</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">PHP</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">C</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">C++</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">JavaScript (ES6+)</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">SQL</span>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">Python</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">Java</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">PHP</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">C</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">C++</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">JavaScript (ES6+)</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">SQL</span>
           </div>
         </div>
 
         <!-- Category 2: Frontend & Backend -->
-        <div class="spotlight-card p-8 rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 shadow-sm">
+        <div class="spotlight-card p-8 rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] shadow-sm dark:shadow-black/20">
           <div class="flex items-center gap-3 mb-6">
-            <span class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200/70 dark:border-teal-800/70 text-[#0D9488] dark:text-[#2DD4BF] flex items-center justify-center font-mono text-xs font-bold">
+            <span class="w-9 h-9 rounded-xl bg-[#14362B] dark:bg-[#17352B] border border-[#14362B] dark:border-[#285445] text-[#E8A87C] flex items-center justify-center text-xs font-bold">
               UI
             </span>
-            <h3 class="font-display text-xl font-bold">Frontend &amp; Backend</h3>
+            <h3 class="font-display text-2xl sm:text-3xl font-normal">Frontend &amp; Backend</h3>
           </div>
-          <div class="flex flex-wrap gap-2.5 font-mono">
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">HTML5</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">CSS3</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">Tailwind CSS</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">Flask</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">REST APIs</span>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">HTML5</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">CSS3</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">Tailwind CSS</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">Flask</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">REST APIs</span>
           </div>
         </div>
 
         <!-- Category 3: Databases & Storage -->
-        <div class="spotlight-card p-8 rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 shadow-sm">
+        <div class="spotlight-card p-8 rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] shadow-sm dark:shadow-black/20">
           <div class="flex items-center gap-3 mb-6">
-            <span class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200/70 dark:border-teal-800/70 text-[#0D9488] dark:text-[#2DD4BF] flex items-center justify-center font-mono text-xs font-bold">
+            <span class="w-9 h-9 rounded-xl bg-[#14362B] dark:bg-[#17352B] border border-[#14362B] dark:border-[#285445] text-[#E8A87C] flex items-center justify-center text-xs font-bold">
               DB
             </span>
-            <h3 class="font-display text-xl font-bold">Databases &amp; Storage</h3>
+            <h3 class="font-display text-2xl sm:text-3xl font-normal">Databases &amp; Storage</h3>
           </div>
-          <div class="flex flex-wrap gap-2.5 font-mono">
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">MySQL</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">PostgreSQL</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">SQLite</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">MongoDB</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">Web Storage API (LocalStorage)</span>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">MySQL</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">PostgreSQL</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">SQLite</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">MongoDB</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">Web Storage API (LocalStorage)</span>
           </div>
         </div>
 
         <!-- Category 4: Tools & Web Tech -->
-        <div class="spotlight-card p-8 rounded-3xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0D0D11]/90 shadow-sm">
+        <div class="spotlight-card p-8 rounded-3xl border border-[#DFDBD2] dark:border-[#224438] bg-[#FCFBF9] dark:bg-[#10261E] shadow-sm dark:shadow-black/20">
           <div class="flex items-center gap-3 mb-6">
-            <span class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200/70 dark:border-teal-800/70 text-[#0D9488] dark:text-[#2DD4BF] flex items-center justify-center font-mono text-xs font-bold">
+            <span class="w-9 h-9 rounded-xl bg-[#14362B] dark:bg-[#17352B] border border-[#14362B] dark:border-[#285445] text-[#E8A87C] flex items-center justify-center text-xs font-bold">
               OPS
             </span>
-            <h3 class="font-display text-xl font-bold">Tools &amp; Web Tech</h3>
+            <h3 class="font-display text-2xl sm:text-3xl font-normal">Tools &amp; Web Tech</h3>
           </div>
-          <div class="flex flex-wrap gap-2.5 font-mono">
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">Git</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">GitHub</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">DOM &amp; Blob APIs</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">LeetCode</span>
-            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors">Windows / Linux</span>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">Git</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">GitHub</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">DOM &amp; Blob APIs</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">LeetCode</span>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2EFE9] dark:bg-[#0C1D17] border border-[#E4E0D6] dark:border-[#224438] hover:border-[#D97736] dark:hover:border-[#E8A87C] transition-colors">Windows / Linux</span>
           </div>
         </div>
 
@@ -489,24 +501,24 @@
     </section>
 
     <!-- 4. High-Craft Contact Banner (#contact) -->
-    <section id="contact" class="scroll-mt-24 py-24 sm:py-32 border-t border-zinc-200/70 dark:border-zinc-800/70">
-      <div class="spotlight-card relative rounded-[2rem] border border-zinc-200/90 dark:border-zinc-800/90 bg-white/90 dark:bg-[#0D0D11]/95 p-8 sm:p-14 lg:p-16 overflow-hidden shadow-sm reveal-block">
+    <section id="contact" class="scroll-mt-24 py-24 sm:py-32 border-t border-[#DFDBD2] dark:border-[#1D3B30]">
+      <div class="spotlight-card relative rounded-[2rem] border border-[#14362B] dark:border-[#285445] bg-[#14362B] dark:bg-gradient-to-br dark:from-[#163A2E] dark:via-[#10261E] dark:to-[#0C1D17] text-[#F2EFE9] p-8 sm:p-14 lg:p-16 overflow-hidden shadow-md shadow-[#14362B]/10 dark:shadow-black/30 reveal-block">
         <div class="relative z-10 max-w-2xl">
-          <span class="font-mono text-xs uppercase tracking-widest text-[#0D9488] dark:text-[#2DD4BF]">04 // Get In Touch</span>
-          <h2 class="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight">
-            Ready to build something meaningful?
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#E8A87C]">04 // Get In Touch</span>
+          <h2 class="mt-3 font-display text-4xl sm:text-6xl font-normal tracking-tight text-white">
+            Ready to build something <em class="text-[#E8A87C] italic">meaningful?</em>
           </h2>
-          <p class="mt-5 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p class="mt-5 text-base sm:text-lg text-[#A3B8B0] leading-relaxed">
             Whether you're hiring for a software engineering role or collaborating on an ambitious web product, my inbox is open.
           </p>
 
           <!-- Interactive Email & Social Actions -->
           <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <button id="copy-email-btn" type="button" data-email="suraj.b.thorat1@gmail.com" class="group flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-all text-left">
-              <span class="font-mono text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200 truncate">
+            <button id="copy-email-btn" type="button" data-email="suraj.b.thorat1@gmail.com" class="group flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border border-[#245243] bg-[#1C4739] dark:bg-[#091712]/80 hover:border-[#E8A87C] transition-all text-left">
+              <span class="text-xs sm:text-sm font-medium text-[#F2EFE9] truncate">
                 suraj.b.thorat1@gmail.com
               </span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0D9488] text-white dark:bg-[#2DD4BF] dark:text-[#070709] shrink-0">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#D97736] hover:bg-[#C26527] text-white shrink-0">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -515,7 +527,7 @@
               </span>
             </button>
 
-            <a href="https://www.linkedin.com/in/suraj-thorat-6759a83b4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl text-sm font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:scale-[1.02] transition-all shadow-sm">
+            <a href="https://www.linkedin.com/in/suraj-thorat-6759a83b4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl text-sm font-semibold bg-[#FCFBF9] text-[#14362B] hover:bg-[#E8A87C] hover:text-[#14362B] transition-all shadow-sm">
               <span>Message on LinkedIn</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M7 17L17 7M7 7h10v10"></path>
@@ -529,22 +541,22 @@
   </main>
 
   <!-- Minimal Studio Footer -->
-  <footer class="border-t border-zinc-200/70 dark:border-zinc-800/70 py-10">
-    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
+  <footer class="border-t border-[#DFDBD2] dark:border-[#1D3B30] py-10">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#5C615E] dark:text-[#98AFA6]">
       <p>&copy; <span id="current-year"></span> Suraj Thorat. Crafted with precision.</p>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-6">
-        <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-          Built with <span class="text-zinc-700 dark:text-zinc-300">HTML5</span> &bull; <span class="text-zinc-700 dark:text-zinc-300">Tailwind CSS</span> &bull; <span class="text-zinc-700 dark:text-zinc-300">Vanilla JS</span>
+        <span class="text-xs text-[#5C615E] dark:text-[#98AFA6]">
+          Built with <span class="font-medium text-[#1A1C1B] dark:text-[#F2EFE9]">HTML5</span> &bull; <span class="font-medium text-[#1A1C1B] dark:text-[#F2EFE9]">Tailwind CSS</span> &bull; <span class="font-medium text-[#1A1C1B] dark:text-[#F2EFE9]">Vanilla JS</span>
         </span>
-        <a href="#about" class="hover:text-[#0D9488] dark:hover:text-[#2DD4BF] transition-colors">Back to top &uarr;</a>
+        <a href="#about" class="hover:text-[#D97736] dark:hover:text-[#E8A87C] transition-colors">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
 
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
-    <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-zinc-900 text-white dark:bg-[#0D0D11] border border-zinc-800 shadow-xl text-xs sm:text-sm font-medium">
-      <span class="w-2 h-2 rounded-full bg-[#2DD4BF]"></span>
+    <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#14362B] text-[#F2EFE9] border border-[#285445] shadow-xl text-xs sm:text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-[#E8A87C]"></span>
       <span id="toast-message">Copied to clipboard!</span>
     </div>
   </div>
@@ -566,7 +578,7 @@
         yearEl.textContent = new Date().getFullYear();
       }
 
-      // Default to Dark Mode unless 'light' was explicitly selected
+      // Default to Night Mode unless 'light' was explicitly selected
       const savedTheme = localStorage.getItem('portfolio-theme');
       if (savedTheme === 'light') {
         htmlEl.classList.remove('dark');
@@ -689,10 +701,10 @@
           if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
             navLinks.forEach((link) => {
               const isActive = link.getAttribute('data-nav') === sectionId;
-              link.classList.toggle('bg-white', isActive);
-              link.classList.toggle('dark:bg-zinc-800', isActive);
-              link.classList.toggle('text-[#0D9488]', isActive);
-              link.classList.toggle('dark:text-[#2DD4BF]', isActive);
+              link.classList.toggle('bg-[#FCFBF9]', isActive);
+              link.classList.toggle('dark:bg-[#17352B]', isActive);
+              link.classList.toggle('text-[#14362B]', isActive);
+              link.classList.toggle('dark:text-[#E8A87C]', isActive);
               link.classList.toggle('shadow-sm', isActive);
             });
           }
